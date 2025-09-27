@@ -19,9 +19,9 @@ public class JwtUtils {
     }
 
     // Generate token
-    public String generateToken(String username) {
+    public String generateToken(Long userId) {
         return Jwts.builder()
-                .setSubject(username) // user identity
+                .setSubject(String.valueOf(userId)) // user identity
                 .setIssuedAt(new Date(System.currentTimeMillis()))
                 .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24 )) // 24 hour expiry
                 .signWith(secretKey, SignatureAlgorithm.HS256)

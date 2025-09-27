@@ -47,7 +47,7 @@ public class SelfAuthService implements AuthService {
         if(!passwordEncoder.matches(user.getPassword(), existingUser.getPassword())){
             throw new PasswordMisMatchException("Password is incorrect");
         }
-        return jwtUtils.generateToken(existingUser.getName());
+        return jwtUtils.generateToken(existingUser.getId());
 
     }
 
